@@ -1,0 +1,503 @@
+:root {
+    --bg-color: #0b0610;
+    --primary-color: #e91e63;
+    --primary-glow: rgba(233, 30, 99, 0.8);
+    --text-glow: rgba(233, 30, 99, 0.8);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --correct-color: #4caf50;
+    --incorrect-color: #f44336;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at 50% 50%, #2a0b1f 0%, #0b0610 80%);
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    padding-top: 100px;
+    overflow-x: hidden;
+}
+
+/* Fullscreen Confetti Canvas */
+#confettiCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1500;
+}
+
+/* Floating Navigation Bar (Matches Home Page) */
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 800px;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50px;
+    padding: 10px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 0 15px rgba(255, 255, 255, 0.05);
+    animation: fadeInDown 1s ease-out;
+}
+
+.nav-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(233, 30, 99, 0.8);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+}
+
+.nav-item {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.nav-item:hover, .nav-item.active {
+    color: #fff;
+    background: rgba(233, 30, 99, 0.2);
+    text-shadow: 0 0 10px rgba(233, 30, 99, 0.6);
+    border: 1px solid rgba(233, 30, 99, 0.3);
+}
+
+/* Background elements */
+.background-elements {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    background: radial-gradient(circle, var(--primary-color) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(4px);
+    animation: floatUp 10s infinite linear;
+    opacity: 0;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    20% { opacity: 0.4; }
+    80% { opacity: 0.4; }
+    100% { transform: translateY(-100px) scale(1.4); opacity: 0; }
+}
+
+/* Quiz Card Container */
+.quiz-container {
+    position: relative;
+    z-index: 10;
+    max-width: 700px;
+    margin: 40px auto 60px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.quiz-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 30px;
+    width: 100%;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3), inset 0 0 15px rgba(255,255,255,0.02);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: all 0.5s ease;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Progress bar */
+.progress-container {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary-color) 0%, #ff4081 100%);
+    box-shadow: 0 0 10px var(--primary-glow);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+.quiz-question-number {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #ffb1c8;
+    font-weight: 700;
+}
+
+.quiz-question-text {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: white;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+/* Options */
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--glass-border);
+    padding: 14px 20px;
+    border-radius: 15px;
+    color: white;
+    font-family: inherit;
+    font-size: 0.95rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.option-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(233, 30, 99, 0.4);
+    transform: scale(1.02);
+    box-shadow: 0 6px 15px rgba(233, 30, 99, 0.15);
+}
+
+/* Correct/Incorrect Glow Actions */
+.option-btn.correct {
+    background: rgba(76, 175, 80, 0.15);
+    border-color: var(--correct-color);
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.4);
+    color: white;
+}
+
+.option-btn.incorrect {
+    background: rgba(244, 67, 54, 0.15);
+    border-color: var(--incorrect-color);
+    box-shadow: 0 0 15px rgba(244, 67, 54, 0.4);
+    color: white;
+}
+
+/* Feedback Box */
+.quiz-feedback {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 10px 18px;
+    border-radius: 15px;
+    margin-top: 5px;
+}
+
+.feedback-icon {
+    font-size: 1.2rem;
+    animation: heartbeat 1.5s infinite;
+}
+
+.feedback-text {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+/* ----------------------------------------------------
+   CERTIFICATE OF EXCELLENCE CARD STYLING
+   ---------------------------------------------------- */
+.certificate-container {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 30px;
+    width: 100%;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4), 0 0 30px rgba(233, 30, 99, 0.15);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    animation: zoomIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.certificate-container.hidden {
+    display: none;
+}
+
+.certificate-badge {
+    font-size: 3rem;
+    animation: wobble 2.5s infinite;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+}
+
+@keyframes wobble {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-8deg) scale(1.05); }
+    75% { transform: rotate(8deg) scale(1.05); }
+}
+
+/* The actual printable/screenshotable Certificate */
+.certificate {
+    position: relative;
+    background: #fff9f0;
+    color: #3b2a2e;
+    padding: 30px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    border: 8px double #c5a059; /* Classic double gold borders */
+    overflow: hidden;
+}
+
+.cert-border {
+    position: absolute;
+    top: 5px; left: 5px; right: 5px; bottom: 5px;
+    border: 1px solid rgba(197, 160, 89, 0.5);
+    pointer-events: none;
+}
+
+.cert-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.cert-gold-seal {
+    font-size: 2.2rem;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));
+    margin-bottom: -5px;
+}
+
+.cert-header {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    color: #c5a059;
+    font-weight: 700;
+    border-bottom: 2px solid rgba(197, 160, 89, 0.3);
+    padding-bottom: 5px;
+    width: 80%;
+}
+
+.cert-award {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(59, 42, 46, 0.6);
+    margin-top: 5px;
+}
+
+.cert-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    color: #e91e63;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+    margin-top: -5px;
+}
+
+.cert-reason {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: rgba(59, 42, 46, 0.85);
+    max-width: 90%;
+    margin-top: 5px;
+}
+
+.cert-footer {
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    margin-top: 25px;
+}
+
+.cert-signature, .cert-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 45%;
+}
+
+.sig-line {
+    font-family: 'Handlee', cursive;
+    font-size: 1.15rem;
+    color: #e91e63;
+    border-bottom: 1px solid rgba(59, 42, 46, 0.3);
+    width: 100%;
+    text-align: center;
+    padding-bottom: 3px;
+}
+
+.cert-footer label {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(59, 42, 46, 0.5);
+    margin-top: 5px;
+}
+
+.screenshot-hint {
+    font-size: 0.82rem;
+    color: #ffd700;
+    font-style: italic;
+    opacity: 0.9;
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.2);
+    margin-top: 5px;
+}
+
+.retry-btn {
+    padding: 10px 30px;
+    border-radius: 25px;
+    border: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    background: linear-gradient(45deg, var(--primary-color), #ff4081);
+    color: white;
+    box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+    transition: transform 0.2s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.retry-btn:hover {
+    transform: scale(1.05);
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ----------------------------------------------------
+   MOBILE RESPONSIVENESS ADAPTATIONS
+   ---------------------------------------------------- */
+@media (max-width: 600px) {
+    .quiz-container {
+        margin-top: 20px;
+        margin-bottom: 40px;
+        padding: 0 10px;
+    }
+
+    .quiz-card, .certificate-container {
+        padding: 20px 15px;
+        border-radius: 20px;
+    }
+
+    .quiz-question-text {
+        font-size: 1.15rem;
+    }
+
+    .option-btn {
+        padding: 12px 15px;
+        font-size: 0.85rem;
+        border-radius: 12px;
+    }
+
+    /* Shrink the Certificate to display correctly on mobile screens */
+    .certificate {
+        padding: 15px 10px;
+        border-width: 4px;
+        max-width: 100%;
+    }
+
+    .cert-header {
+        font-size: 1.5rem;
+        width: 90%;
+    }
+
+    .cert-name {
+        font-size: 2rem;
+    }
+
+    .cert-reason {
+        font-size: 0.72rem;
+        line-height: 1.45;
+        max-width: 98%;
+    }
+
+    .cert-footer {
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .sig-line {
+        font-size: 0.85rem;
+    }
+
+    .cert-footer label {
+        font-size: 0.55rem;
+    }
+
+    .navbar {
+        padding: 8px 15px;
+        width: 95%;
+    }
+
+    .nav-logo {
+        font-size: 1.4rem;
+    }
+
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-item {
+        font-size: 0.8rem;
+        padding: 5px 10px;
+    }
+}

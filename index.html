@@ -3,35 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For MJ ❤️</title>
+    <title>Our Love Story - Happy 8 Months! ❤️</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Floating Navbar -->
+    <nav class="navbar" id="mainNavbar">
+        <div class="nav-logo">Us ❤️</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-item active" id="navHome">Home</a></li>
+            <li><a href="timeline.html" class="nav-item" id="navTimeline">Our Story</a></li>
+            <li><a href="letter.html" class="nav-item" id="navLetter">My Letter</a></li>
+            <li><a href="quiz.html" class="nav-item" id="navQuiz">Love Quiz</a></li>
+        </ul>
+    </nav>
+
+    <!-- Floating Background Particles -->
     <div class="background-elements" id="particles"></div>
 
+    <!-- Header Overlay -->
     <div class="overlay">
-        <h1 class="title">For MJ 💖</h1>
-        <p class="subtitle">You mean the world to me</p>
+        <h1 class="title">Happy 8 Months, My Love! 💖</h1>
+        <p class="subtitle">Every second with you is a blessing</p>
     </div>
 
-    <div class="scene">
-        <div class="carousel" id="carousel">
-            <div class="carousel__cell"><img src="img/photo1.jpg" alt="MJ Photo 1"></div>
-            <div class="carousel__cell"><img src="img/photo2.jpg" alt="MJ Photo 2"></div>
-            <div class="carousel__cell"><img src="img/photo3.jpg" alt="MJ Photo 3"></div>
-            <div class="carousel__cell"><img src="img/photo4.jpg" alt="MJ Photo 4"></div>
-            <div class="carousel__cell"><img src="img/photo5.jpg" alt="MJ Photo 5"></div>
-            <div class="carousel__cell"><img src="img/photo6.jpg" alt="MJ Photo 6"></div>
-            <div class="carousel__cell"><img src="img/photo7.jpg" alt="MJ Photo 7"></div>
-            <div class="carousel__cell"><img src="img/photo8.jpg" alt="MJ Photo 8"></div>
-            <div class="carousel__cell"><img src="img/photo9.jpg" alt="MJ Photo 9"></div>
+    <!-- Interactive Love Counter -->
+    <div class="counter-container" id="counterContainer">
+        <p class="counter-title">Our Love Journey Counter ✨</p>
+        <div id="love-counter">
+            <div class="counter-box">
+                <span class="counter-number" id="months">00</span>
+                <span class="counter-label">Months</span>
+            </div>
+            <div class="counter-box">
+                <span class="counter-number" id="days">00</span>
+                <span class="counter-label">Days</span>
+            </div>
+            <div class="counter-box">
+                <span class="counter-number" id="hours">00</span>
+                <span class="counter-label">Hours</span>
+            </div>
+            <div class="counter-box">
+                <span class="counter-number" id="minutes">00</span>
+                <span class="counter-label">Minutes</span>
+            </div>
+            <div class="counter-box">
+                <span class="counter-number" id="seconds">00</span>
+                <span class="counter-label">Seconds</span>
+            </div>
         </div>
     </div>
 
+    <!-- Beautiful 3D Parallax Photo Card -->
+    <div class="scene">
+        <div class="interactive-card" id="loveCard">
+            <div class="card-glow"></div>
+            <div class="card-frame">
+                <img src="img/us1.jpeg" alt="Our Special Memory" class="card-img">
+                <div class="card-overlay">
+                    <span class="card-heart">💖</span>
+                    <p class="card-caption">"Flower behind our ears..."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal for Photo Gallery -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox">&times;</span>
+        <div class="lightbox-content">
+            <img class="lightbox-img" id="lightboxImg" src="" alt="Enlarged Memory">
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
+
+    <!-- Interactive Bottom Actions -->
     <div class="instructions">
-        Drag to rotate the memories<br>
-        <a href="letter.html" class="letter-btn">Read My Letter 💌</a>
+        Move your cursor to tilt our 3D memory card ✨<br>
+        <span class="tap-hint">(Or click the card to reveal our full anniversary selfie)</span>
+        <br>
+        <a href="timeline.html" class="letter-btn" id="journeyBtn">See Our Story Timeline 🌸</a>
+    </div>
+
+    <!-- Procedural Music Player -->
+    <div class="music-player" id="musicPlayer">
+        <button class="music-toggle" id="musicToggle" aria-label="Toggle Romantic Music">
+            <span class="music-icon" id="musicIcon">🎵</span>
+        </button>
+        <div class="visualizer" id="visualizer">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
     </div>
 
     <script src="script.js"></script>

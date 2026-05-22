@@ -3,31 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Secret Letter for MJ 💌</title>
+    <title>My Secret Letter for MJ 💌</title>
     <link rel="stylesheet" href="letter.css">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&family=Handlee&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&family=Handlee&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Fullscreen Heart Explosion Canvas -->
+    <canvas id="heartCanvas"></canvas>
+
+    <!-- Floating Navbar -->
+    <nav class="navbar" id="mainNavbar">
+        <div class="nav-logo">Us ❤️</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-item" id="navHome">Home</a></li>
+            <li><a href="timeline.html" class="nav-item" id="navTimeline">Our Story</a></li>
+            <li><a href="letter.html" class="nav-item active" id="navLetter">My Letter</a></li>
+            <li><a href="quiz.html" class="nav-item" id="navQuiz">Love Quiz</a></li>
+        </ul>
+    </nav>
+
+    <!-- Floating Background Particles -->
     <div class="background-elements" id="particles"></div>
 
-    <div class="container">
-        <div class="envelope-wrapper" id="envelopeWrapper">
-            <div class="envelope">
-                <div class="flap"></div>
-                <div class="body"></div>
-                <div class="front"></div>
-            </div>
-            <div class="letter" id="letter">
-                <div class="letter-content" id="letterContent">
-                    <!-- Typing animation goes here -->
+    <!-- Main Container -->
+    <div class="main-layout-container">
+        
+        <!-- Left Column: Envelope & Letter -->
+        <div class="column-item envelope-column">
+            <h2 class="section-title">Open My Secret Letter 💌</h2>
+            <div class="envelope-wrapper" id="envelopeWrapper">
+                <div class="envelope">
+                    <div class="flap"></div>
+                    <div class="body"></div>
+                    <div class="front"></div>
+                </div>
+                <div class="letter" id="letter">
+                    <div class="letter-content" id="letterContent">
+                        <!-- Typing animation goes here -->
+                    </div>
                 </div>
             </div>
+            <p class="click-instruction" id="clickInstruction">Tap Envelope to Open ✨</p>
         </div>
-        <p class="click-instruction" id="clickInstruction">Tap to open</p>
+
+        <!-- Right Column: Memory Jar & Do You Love Me Game -->
+        <div class="column-item interactions-column">
+            
+            <!-- Love Notes Memory Jar -->
+            <div class="memory-jar-container" id="jarContainer">
+                <h2 class="section-title text-small">My Memory Jar 🍯✨</h2>
+                <p class="jar-desc">Tap on a glowing scroll to read a hidden note</p>
+                <div class="jar">
+                    <div class="jar-lid"></div>
+                    <div class="jar-body">
+                        <!-- Floating glowing paper scrolls inside -->
+                        <div class="jar-scroll" data-id="1" style="left: 20%; bottom: 15%; transform: rotate(15deg);">📜</div>
+                        <div class="jar-scroll" data-id="2" style="left: 45%; bottom: 25%; transform: rotate(-35deg);">📜</div>
+                        <div class="jar-scroll" data-id="3" style="left: 65%; bottom: 12%; transform: rotate(45deg);">📜</div>
+                        <div class="jar-scroll" data-id="4" style="left: 30%; bottom: 45%; transform: rotate(-10deg);">📜</div>
+                        <div class="jar-scroll" data-id="5" style="left: 55%; bottom: 50%; transform: rotate(25deg);">📜</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Playful Doding Game -->
+            <div class="game-container" id="loveGame">
+                <h3>One Quick Question... 💖</h3>
+                <p>Do you love me?</p>
+                <div class="game-buttons">
+                    <button class="btn-yes" id="btnYes">YES! 😍</button>
+                    <button class="btn-no" id="btnNo">NO 😢</button>
+                </div>
+            </div>
+
+        </div>
     </div>
 
-    <!-- Back Button -->
-    <a href="index.html" class="back-btn">← Back to Gallery</a>
+    <!-- Glassmodal for Jar Notes -->
+    <div class="modal" id="noteModal">
+        <span class="modal-close" id="modalClose">&times;</span>
+        <div class="modal-content">
+            <h2 class="modal-title" id="modalTitle">Sweet Note 🌸</h2>
+            <p class="modal-text" id="modalText">Note message goes here...</p>
+            <button class="modal-btn" id="modalOkBtn">Close Note ❤️</button>
+        </div>
+    </div>
+
+    <!-- Success Marriage Popup Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-card">
+            <h2 class="success-title">YAYYYYY! 🎉💖</h2>
+            <div class="marriage-img-box">
+                <img src="img/us.jpg" alt="Our Beautiful Memory">
+            </div>
+            <p class="success-text">I knew it! You love me! And I love you too, with all my heart, forever and ever! Happy 8 months of absolute bliss, my beautiful girl! 💑💘🌸</p>
+            <button class="modal-btn success-btn" id="successCloseBtn">Close & Let Hearts Fly! 💕</button>
+        </div>
+    </div>
 
     <script src="letter.js"></script>
 </body>

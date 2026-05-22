@@ -1,0 +1,498 @@
+:root {
+    --bg-color: #0b0610;
+    --primary-color: #e91e63;
+    --primary-glow: rgba(233, 30, 99, 0.8);
+    --text-glow: rgba(233, 30, 99, 0.8);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at 50% 50%, #2a0b1f 0%, #0b0610 80%);
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    padding-top: 100px; /* Space for navbar */
+    overflow-x: hidden;
+}
+
+/* Floating Navigation Bar (Matches Home Page) */
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 800px;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50px;
+    padding: 10px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 0 15px rgba(255, 255, 255, 0.05);
+    animation: fadeInDown 1s ease-out;
+}
+
+.nav-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(233, 30, 99, 0.8);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+}
+
+.nav-item {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.nav-item:hover, .nav-item.active {
+    color: #fff;
+    background: rgba(233, 30, 99, 0.2);
+    text-shadow: 0 0 10px rgba(233, 30, 99, 0.6);
+    border: 1px solid rgba(233, 30, 99, 0.3);
+}
+
+/* Background elements */
+.background-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    background: radial-gradient(circle, var(--primary-color) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(4px);
+    animation: floatUp 10s infinite linear;
+    opacity: 0;
+}
+
+.heart-shape {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    opacity: 0;
+    animation: floatHeart 15s infinite ease-in;
+    transform: rotate(45deg);
+}
+
+.heart-shape::before,
+.heart-shape::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+}
+
+.heart-shape::before {
+    left: -10px;
+    top: 0;
+}
+
+.heart-shape::after {
+    left: 0;
+    top: -10px;
+}
+
+.heart-shape .inner {
+    width: 20px;
+    height: 20px;
+    background-color: var(--primary-color);
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    20% { opacity: 0.5; }
+    80% { opacity: 0.5; }
+    100% { transform: translateY(-100px) scale(1.4); opacity: 0; }
+}
+
+@keyframes floatHeart {
+    0% { transform: translateY(100vh) rotate(45deg) scale(0); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.7; }
+    100% { transform: translateY(-100px) rotate(405deg) scale(1.1); opacity: 0; }
+}
+
+/* Header */
+.timeline-header {
+    text-align: center;
+    margin: 40px auto 20px;
+    z-index: 10;
+    position: relative;
+    max-width: 90%;
+}
+
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: #fff;
+    text-shadow: 0 0 15px var(--text-glow);
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffb1c8;
+    margin-top: 5px;
+    text-shadow: 0 0 5px rgba(255, 177, 200, 0.4);
+}
+
+/* Clicking Heart Burst (Reusable) */
+.click-heart {
+    position: absolute;
+    pointer-events: none;
+    font-size: 1.5rem;
+    animation: flyHeart 1s forwards ease-out;
+    z-index: 9999;
+}
+
+@keyframes flyHeart {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.5) rotate(var(--rot));
+        opacity: 0;
+    }
+}
+
+/* Timeline Container */
+.timeline-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+    z-index: 10;
+}
+
+/* Central glowing line */
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--primary-color) 0%, #ff4081 50%, var(--primary-color) 100%);
+    box-shadow: 0 0 15px var(--primary-glow);
+    transform: translateX(-50%);
+}
+
+/* Timeline Item base */
+.timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 20px 40px;
+    opacity: 0; /* Animated by JS */
+    transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.timeline-item.left {
+    left: 0;
+    transform: translateX(-60px);
+}
+
+.timeline-item.right {
+    left: 50%;
+    transform: translateX(60px);
+}
+
+.timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Timeline Dots */
+.timeline-dot {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border: 4px solid var(--primary-color);
+    border-radius: 50%;
+    top: 30px;
+    z-index: 15;
+    box-shadow: 0 0 10px var(--primary-glow);
+    transition: all 0.3s ease;
+}
+
+.timeline-item.left .timeline-dot {
+    right: -10px;
+}
+
+.timeline-item.right .timeline-dot {
+    left: -10px;
+}
+
+.timeline-item:hover .timeline-dot {
+    transform: scale(1.3);
+    background: #ffb1c8;
+    box-shadow: 0 0 15px #ff4081, 0 0 25px #ff4081;
+}
+
+/* Timeline Cards */
+.timeline-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 0 15px rgba(255, 255, 255, 0.05);
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.timeline-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(233, 30, 99, 0.3), inset 0 0 25px rgba(255, 255, 255, 0.1);
+    border-color: rgba(233, 30, 99, 0.4);
+}
+
+.timeline-month {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #ffb1c8;
+    align-self: flex-start;
+    background: rgba(233, 30, 99, 0.2);
+    padding: 4px 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(233, 30, 99, 0.25);
+}
+
+.timeline-date {
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: -5px;
+}
+
+.timeline-img-box {
+    width: 100%;
+    height: 220px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.timeline-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+
+.timeline-card:hover .timeline-img-box img {
+    transform: scale(1.06);
+}
+
+.timeline-content h3 {
+    font-size: 1.25rem;
+    color: #fff;
+    margin-bottom: 5px;
+    font-weight: 600;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+}
+
+.timeline-content p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 300;
+}
+
+/* Timeline Footer */
+.timeline-footer {
+    text-align: center;
+    margin: 50px auto 80px;
+    z-index: 10;
+    position: relative;
+    max-width: 600px;
+    padding: 0 20px;
+}
+
+.love-quote {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #ffb1c8;
+    margin-bottom: 25px;
+    text-shadow: 0 0 10px rgba(233, 30, 99, 0.3);
+    line-height: 1.4;
+}
+
+.next-btn {
+    display: inline-block;
+    padding: 12px 35px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    background: linear-gradient(45deg, var(--primary-color), #ff4081);
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(233, 30, 99, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: bounce 2s infinite;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.next-btn:hover {
+    transform: scale(1.08) translateY(-2px);
+    box-shadow: 0 6px 20px rgba(233, 30, 99, 0.6);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile Responsive Style Updates */
+@media (max-width: 768px) {
+    .timeline-container {
+        padding: 0 15px;
+    }
+
+    .timeline-line {
+        left: 25px;
+    }
+
+    .timeline-item {
+        width: 100%;
+        padding-left: 55px;
+        padding-right: 10px;
+    }
+
+    .timeline-item.left {
+        left: 0;
+        transform: translateX(40px); /* Pre-scroll state for mobile */
+    }
+
+    .timeline-item.right {
+        left: 0;
+        transform: translateX(40px);
+    }
+
+    .timeline-item.visible {
+        transform: translateX(0);
+    }
+
+    .timeline-dot {
+        left: 17px !important;
+        right: auto !important;
+    }
+
+    .timeline-card {
+        padding: 15px;
+    }
+
+    .timeline-img-box {
+        height: 180px;
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .love-quote {
+        font-size: 1.5rem;
+    }
+
+    .navbar {
+        padding: 8px 15px;
+        width: 95%;
+    }
+
+    .nav-logo {
+        font-size: 1.4rem;
+    }
+
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-item {
+        font-size: 0.8rem;
+        padding: 5px 10px;
+    }
+}
+
+/* ----------------------------------------------------
+   ARTISTIC CHROME FILTERS FOR ANNIVERSARY MEMORY (us.jpg)
+   ---------------------------------------------------- */
+.filter-original {
+    filter: none;
+}
+
+.filter-golden {
+    filter: sepia(0.25) saturate(1.45) hue-rotate(-5deg) contrast(1.1);
+}
+
+.filter-dreamy {
+    filter: saturate(1.3) hue-rotate(320deg) brightness(1.06) contrast(1.02);
+}
+
+.filter-vintage {
+    filter: sepia(0.55) contrast(0.95) brightness(0.96) saturate(0.9);
+}
+
+.filter-midnight {
+    filter: hue-rotate(245deg) saturate(1.35) contrast(1.08) brightness(0.95);
+}
+
+.filter-noir {
+    filter: grayscale(1) contrast(1.3) brightness(0.98);
+}
+
+.filter-pastel {
+    filter: saturate(0.8) brightness(1.15) contrast(0.92);
+}
+
+.filter-glow {
+    filter: brightness(1.05) contrast(1.05);
+    box-shadow: 0 0 20px rgba(233, 30, 99, 0.6), inset 0 0 10px rgba(233, 30, 99, 0.4);
+    border: 2px solid rgba(255, 64, 129, 0.6) !important;
+}

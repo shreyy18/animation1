@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Well Do You Know Us? - Love Quiz ❤️</title>
+    <link rel="stylesheet" href="quiz.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&family=Handlee&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Floating Navbar -->
+    <nav class="navbar" id="mainNavbar">
+        <div class="nav-logo">Us ❤️</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-item" id="navHome">Home</a></li>
+            <li><a href="timeline.html" class="nav-item" id="navTimeline">Our Story</a></li>
+            <li><a href="letter.html" class="nav-item" id="navLetter">My Letter</a></li>
+            <li><a href="quiz.html" class="nav-item active" id="navQuiz">Love Quiz</a></li>
+        </ul>
+    </nav>
+
+    <!-- Floating Background Particles -->
+    <div class="background-elements" id="particles"></div>
+
+    <!-- Quiz Main Card -->
+    <div class="quiz-container">
+        <div class="quiz-card" id="quizCard">
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <div class="quiz-header">
+                <span class="quiz-question-number" id="questionNum">Question 1 of 5</span>
+                <h2 class="quiz-question-text" id="questionText">Where did we first meet or have our first date?</h2>
+            </div>
+
+            <!-- Quiz Answers Options -->
+            <div class="quiz-options" id="quizOptions">
+                <!-- Javascript will inject options here -->
+            </div>
+
+            <!-- Feedback / Hints Container -->
+            <div class="quiz-feedback" id="quizFeedback">
+                <span class="feedback-icon" id="feedbackIcon">💖</span>
+                <p class="feedback-text" id="feedbackText">Choose carefully, my love!</p>
+            </div>
+        </div>
+
+        <!-- Certificate Container (Hidden Initially) -->
+        <div class="certificate-container hidden" id="certificateBox">
+            <div class="certificate-badge">🏆</div>
+            <h2>Quiz Complete! 🎉</h2>
+            <p>You scored 100%! As your reward, I present you with this official honor...</p>
+            
+            <!-- Real Certificate -->
+            <div class="certificate" id="girlfriendCertificate">
+                <div class="cert-border"></div>
+                <div class="cert-inner">
+                    <div class="cert-gold-seal">🎖️</div>
+                    <h1 class="cert-header">Certificate of Excellence</h1>
+                    <p class="cert-award">Officially awarded to</p>
+                    <h2 class="cert-name">MJ 💖</h2>
+                    <p class="cert-reason">For being the absolute <strong>Best Girlfriend in the Universe</strong> during our 8 magical months together. Your infinite patience, radiant smile, sweet laugh, and loving heart make my life complete every single second.</p>
+                    
+                    <div class="cert-footer">
+                        <div class="cert-signature">
+                            <span class="sig-line">Your Lucky Boy ❤️</span>
+                            <label>Boyfriend Signature</label>
+                        </div>
+                        <div class="cert-date">
+                            <span class="sig-line">May 20, 2026</span>
+                            <label>Anniversary Date</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="screenshot-hint">Take a screenshot to keep this forever! 📸</p>
+            <button class="retry-btn" id="retryBtn">Play Quiz Again 🔄</button>
+        </div>
+    </div>
+
+    <script src="quiz.js"></script>
+</body>
+</html>
